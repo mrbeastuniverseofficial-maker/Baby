@@ -1,0 +1,155 @@
+body{
+margin:0;
+background:linear-gradient(160deg,#ffd6e7,#fff3d6,#ffe6f2);
+font-family:sans-serif;
+overflow-x:hidden;
+}
+
+#startScreen{
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+#startBtn{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:#ff4d88;
+color:white;
+cursor:pointer;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+#balloonArea{
+display:none;
+height:100vh;
+position:relative;
+overflow:hidden;
+}
+
+.balloon{
+position:absolute;
+width:90px;
+height:110px;
+border-radius:50%;
+cursor:pointer;
+bottom:-150px;
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+animation:rise linear infinite;
+}
+
+.balloon::after{
+content:"";
+position:absolute;
+width:2px;
+height:40px;
+background:#444;
+left:50%;
+top:110px;
+}
+
+@keyframes rise{
+
+0%{
+transform:translateY(0) translateX(0);
+}
+
+25%{
+transform:translateY(-200px) translateX(-20px);
+}
+
+50%{
+transform:translateY(-400px) translateX(20px);
+}
+
+75%{
+transform:translateY(-600px) translateX(-15px);
+}
+
+100%{
+transform:translateY(-900px) translateX(10px);
+}
+
+}
+
+.heart{
+position:absolute;
+font-size:22px;
+animation:explode 1s forwards;
+}
+
+@keyframes explode{
+
+0%{
+opacity:1;
+transform:scale(1);
+}
+
+100%{
+opacity:0;
+transform:translateY(-120px) scale(2);
+}
+
+}
+
+#card{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:90%;
+max-width:500px;
+background:#fffaf0;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+padding:20px;
+text-align:center;
+}
+
+#card img{
+width:100%;
+border-radius:10px;
+}
+
+#msg{
+margin-top:15px;
+max-height:220px;
+overflow-y:auto;
+font-family:'Dancing Script',cursive;
+font-size:22px;
+}
+
+#nextBtn{
+margin-top:15px;
+padding:10px 25px;
+border:none;
+border-radius:25px;
+background:#ff4d88;
+color:white;
+cursor:pointer;
+}
+
+#final{
+display:none;
+text-align:center;
+padding:40px 20px;
+}
+
+#final img{
+width:90%;
+max-width:500px;
+border-radius:15px;
+}
+
+#finalMsg{
+font-family:'Dancing Script',cursive;
+font-size:28px;
+margin-top:20px;
+line-height:1.5;
+}
